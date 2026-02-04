@@ -1,3 +1,31 @@
+# EduBridge AI 🎓
+
+An AI-powered education assistant designed for underserved students with limited internet access. Built with Next.js 14, Tailwind CSS, and Google Gemini.
+
+## 🚀 Features
+
+- **AI Tutor**: Context-aware, simplified explanations using Gemini 3/1.5 Flash.
+- **Quiz Generator**: On-demand assessment generation based on topic.
+- **Mobile First**: Optimized for low-bandwidth and mobile screens.
+- **PWA Support**: Installable on mobile devices with offline capabilities.
+- **Accessible UI**: High contrast, screen-reader friendly.
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Styling**: Tailwind CSS
+- **AI Model**: Google Gemini 1.5 Flash (via Generative AI SDK)
+- **Language**: TypeScript
+- **Deployment**: Vercel (Recommended)
+
+## 🏗️ Setup Instructions
+
+### 1. Clone & Install
+```bash
+git clone [https://github.com/muturi643/edubridge-ai.git](https://github.com/muturi643/edubridge-ai.git)
+cd edubridge-ai
+npm install
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
