@@ -1,18 +1,32 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import Groq from "groq-sdk";
 
-const apiKey = process.env.GEMINI_API_KEY;
+const apiKey = process.env.GROQ_API_KEY;
 
 if (!apiKey) {
-  throw new Error("GEMINI_API_KEY is not defined in environment variables");
+  throw new Error("GROQ_API_KEY is not defined in environment variables");
 }
 
-const genAI = new GoogleGenerativeAI(apiKey);
+export const groqClient = new Groq({ apiKey });
 
-// We use the 'gemini-1.5-flash' or 'gemini-3-flash' equivalent for speed/cost
-// Assuming standard Gemini Pro for this implementation
-export const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+// Export a function that makes chat requests (Groq's SDK handles streaming differently)
+export const generateChatResponse = async (messages: Array<{ role: string; content: string }>) => {
+  const response = await groqClient.chat.completions.create({
+    model: "mixtral-8x7b-32768",
+    messages: messages as any,
+    temperature: 0.7,
+    max_tokens: 512,
+  });
+  return response.choices[0]?.message?.content || "";
+};
 
-export const jsonModel = genAI.getGenerativeModel({ 
-  model: "gemini-1.5-flash",
-  generationConfig: { responseMimeType: "application/json" }
-});
+// Export a function for generating JSON content (quiz)
+export const generateJsonContent = async (prompt: string) => {
+  const response = await groqClient.chat.completions.create({
+    model: "mixtral-8x7b-32768",
+    messages: [
+      { role: "user", content: prompt }
+    ],
+    temperature: 0.3,
+    max_tokens: 1024,
+  });
+  return response.choices[0]?.message?.content || "";

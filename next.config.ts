@@ -13,6 +13,10 @@ const nextConfig = {
     unoptimized: true,
   },
 
+  // Turbopack configuration (Next.js 16 default)
+  // Empty config allows Turbopack to work with PWA webpack modifications
+  turbopack: {},
+
   webpack: (config) => {
     return config;
   },

@@ -1,20 +1,23 @@
 # EduBridge AI 🎓
 
-An AI-powered education assistant designed for underserved students with limited internet access. Built with Next.js 14, Tailwind CSS, and Google Gemini.
+An AI-powered education assistant designed for underserved students with limited internet access. Built with Next.js 14, Tailwind CSS, and Groq's free API.
 
 ## 🚀 Features
 
-- **AI Tutor**: Context-aware, simplified explanations using Gemini 3/1.5 Flash.
-- **Quiz Generator**: On-demand assessment generation based on topic.
+- **AI Tutor**: Context-aware, simplified explanations using Mixtral 8x7B via Groq (100% free with generous rate limits).
+- **Quiz Generator**: On-demand assessment generation with instant feedback based on topic and subject.
 - **Mobile First**: Optimized for low-bandwidth and mobile screens.
 - **PWA Support**: Installable on mobile devices with offline capabilities.
-- **Accessible UI**: High contrast, screen-reader friendly.
+- **Accessible UI**: High contrast, screen-reader friendly interface.
+- **13 Subjects**: Mathematics, Science, Biology, Chemistry, Physics, English, Literature, History, Government, Economics, Geography, Art, and General Knowledge.
+- **Input Validation**: Robust form validation with user-friendly error messages.
+- **Live Error Handling**: Real-time error recovery and informative feedback.
 
 ## 🛠️ Tech Stack
 
 - **Framework**: Next.js 14 (App Router)
 - **Styling**: Tailwind CSS
-- **AI Model**: Google Gemini 1.5 Flash (via Generative AI SDK)
+- **AI Model**: Mixtral 8x7B via Groq SDK (free, no credit card required)
 - **Language**: TypeScript
 - **Deployment**: Vercel (Recommended)
 
@@ -22,15 +25,39 @@ An AI-powered education assistant designed for underserved students with limited
 
 ### 1. Clone & Install
 ```bash
-git clone [https://github.com/muturi643/edubridge-ai.git](https://github.com/muturi643/edubridge-ai.git)
+git clone https://github.com/muturi643/edubridge-ai.git
 cd edubridge-ai
 npm install
+```
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+### 2. Configure Environment Variables
 
-## Getting Started
+Create a `.env.local` file in the root directory:
 
-First, run the development server:
+```bash
+cp .env.example .env.local
+```
+
+Then edit `.env.local` and add your Groq API key:
+
+```
+GROQ_API_KEY=your_groq_api_key_here
+```
+
+### 3. Get Your Free Groq API Key
+
+1. Visit [Groq Console](https://console.groq.com)
+2. Sign up for a free account (no credit card required)
+3. Create an API key in the dashboard
+4. Copy the key to your `.env.local` file
+
+**Why Groq?**
+- ✅ Completely free with generous rate limits
+- ✅ Fast inference (up to 500+ tokens/second)
+- ✅ Mixtral 8x7B model (comparable to Gemini)
+- ✅ Perfect for educational use cases
+
+### 4. Run Development Server
 
 ```bash
 npm run dev
@@ -44,21 +71,110 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Build for Production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## 📱 Features in Detail
 
-To learn more about Next.js, take a look at the following resources:
+### AI Tutor (/learn)
+- Select from 12 subjects: Mathematics, Science, Biology, Chemistry, Physics, English, Literature, History, Government, Economics, Geography, and Art
+- Ask unlimited questions with context awareness
+- Simplified explanations using African-relevant examples
+- Chat history management for better context
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Quiz Generator (/assess)
+- Choose subject and topic
+- Generate 3 multiple-choice questions instantly
+- Get explanations for each answer
+- Visual feedback (green for correct, red for incorrect)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Dashboard (/dashboard)
+- Quick access to all features
+- Educational tips about offline learning
 
-## Deploy on Vercel
+## 🔧 API Routes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### POST /api/tutor
+Generate AI tutoring responses.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Request:**
+```json
+{
+  "message": "What is photosynthesis?",
+  "subject": "science",
+  "history": []
+}
+```
+
+**Response:**
+```json
+{
+  "reply": "Photosynthesis is..."
+}
+```
+
+### POST /api/quiz
+Generate quiz questions.
+
+**Request:**
+```json
+{
+  "subject": "science",
+  "topic": "Photosynthesis"
+}
+```
+
+**Response:**
+```json
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the main product of photosynthesis?",
+      "options": ["Oxygen", "Carbon Dioxide", "Water", "Glucose"],
+      "correctAnswer": "Glucose",
+      "explanation": "Glucose is created as the plant uses sun energy..."
+    }
+  ]
+}
+```
+
+## 🚀 Deployment
+
+### Deploy on Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Visit [Vercel](https://vercel.com/new)
+3. Import your repository
+4. Add environment variable `GROQ_API_KEY`
+5. Deploy
+
+### Other Options
+- Netlify with serverless functions
+- Railway
+- Render
+- AWS Amplify
+
+## 📚 Learn More
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Groq Documentation](https://console.groq.com/docs)
+- [Tailwind CSS](https://tailwindcss.com)
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 📄 License
+
+This project is open source and available under the MIT License.
+
+---
+
+**Built for students, by developers who care about education accessibility. 🌍**
+
+

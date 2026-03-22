@@ -16,4 +16,4 @@ export interface QuizResponse {
   questions: QuizQuestion[];
 }
 
-export type Subject = 'math' | 'science' | 'english' | 'history';
+export type Subject = 'math' | 'science' | 'english' | 'history' | 'biology' | 'chemistry' | 'physics' | 'literature' | 'government' | 'economics' | 'geography' | 'art' | 'general knowledge';
