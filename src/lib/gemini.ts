@@ -30,3 +30,4 @@ export const generateJsonContent = async (prompt: string) => {
     max_tokens: 1024,
   });
   return response.choices[0]?.message?.content || "";
+}
